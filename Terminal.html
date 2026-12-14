@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- ========== LANDING ========== -->
+    <div id="landing" class="screen active">
+        <div class="header-title">DARK ACCESS</div>
+        <div class="header-sub">CYBER SECURITY TERMINAL v4.9.2</div>
+        <div class="main-title">SYSTEM ACCESS TERMINAL</div>
+        <div class="prompt-text" id="landingPrompt"></div>
+        <div class="input-wrap">
+            <span class="input-prefix">https://</span>
+            <input type="text" id="domainInput" placeholder="example.com" autocomplete="off" spellcheck="false">
+        </div>
+        <button class="btn" id="startBtn">START OPERATION</button>
+    </div>
+
+    <!-- ========== INIT ========== -->
+    <div id="initScreen" class="screen">
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <div class="left">
+                    <div class="status-item">SYSTEM: <span>INITIALIZING</span></div>
+                    <div class="status-item">MODE: <span>SIMULATION</span></div>
+                </div>
+                <div class="status-item">v4.9.2</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-main" id="initLog"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ANALYSIS ========== -->
+    <div id="analysisScreen" class="screen">
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <div class="left">
+                    <div class="status-item">TARGET: <span id="targetDisplay">—</span></div>
+                    <div class="status-item">STATUS: <span id="statusDisplay">ANALYZING</span></div>
+                    <div class="status-item">SESSION: <span id="sessionDisplay">—</span></div>
+                </div>
+                <div class="status-item">v4.9.2</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-main" id="analysisLog"></div>
+                <div class="side-panel" id="sidePanel">
+                    <div>
+                        <h4>SYSTEM LOAD</h4>
+                        <div class="side-stat"><span>CPU</span><span class="val" id="cpuVal">12%</span></div>
+                        <div class="side-stat"><span>MEM</span><span class="val" id="memVal">34%</span></div>
+                    </div>
+                    <div>
+                        <h4>DATA STREAM</h4>
+                        <div class="side-stat"><span>IN</span><span class="val" id="dataIn">0.0 MB</span></div>
+                        <div class="side-stat"><span>OUT</span><span class="val" id="dataOut">0.0 MB</span></div>
+                    </div>
+                    <div>
+                        <h4>SECURITY</h4>
+                        <div class="side-stat"><span>LEVEL</span><span class="val">SIMULATED</span></div>
+                        <div class="side-stat"><span>CONN</span><span class="val">LOCAL</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CODE STREAM ========== -->
+    <div id="streamScreen" class="screen">
+        <div class="terminal-container">
+            <div class="terminal-header">
+                <div class="left">
+                    <div class="status-item">TARGET: <span id="streamTarget">—</span></div>
+                    <div class="status-item">STATUS: <span class="warn" id="streamStatus">DEEP SCAN</span></div>
+                    <div class="status-item">SESSION: <span id="streamSession">—</span></div>
+                </div>
+                <div class="status-item">v4.9.2</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-main code-stream" id="codeStream"></div>
+                <div class="side-panel">
+                    <div>
+                        <h4>SYSTEM LOAD</h4>
+                        <div class="side-stat"><span>CPU</span><span class="val" id="sCpu">47%</span></div>
+                        <div class="side-stat"><span>MEM</span><span class="val" id="sMem">68%</span></div>
+                    </div>
+                    <div>
+                        <h4>DATA STREAM</h4>
+                        <div class="side-stat"><span>IN</span><span class="val" id="sDataIn">12.4 MB</span></div>
+                        <div class="side-stat"><span>OUT</span><span class="val" id="sDataOut">3.1 MB</span></div>
+                    </div>
+                    <div>
+                        <h4>SECURITY</h4>
+                        <div class="side-stat"><span>LEVEL</span><span class="val">SIMULATED</span></div>
+                        <div class="side-stat"><span>CONN</span><span class="val">LOCAL</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-label">
+                    <span>SIMULATION PROGRESS</span>
+                    <span id="progressPct">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ACCESS GRANTED ========== -->
+    <div id="accessScreen" class="screen">
+        <div class="center-message">
+            <div class="big-text">ACCESS GRANTED</div>
+            <div class="info-block">
+                TARGET: <span id="accessTarget">—</span><br>
+                STATUS: <span>SUCCESS</span><br>
+                SYSTEM ANALYSIS: <span>COMPLETED</span><br>
+                SIMULATION: <span>100%</span>
+            </div>
+            <div class="typewriter" id="accessType"></div>
+            <button class="btn" id="confirmBtn">CONFIRM ACCESS</button>
+        </div>
+    </div>
+
+    <!-- ========== COMPLETE ========== -->
+    <div id="completeScreen" class="screen">
+        <div class="center-message">
+            <div class="big-text">SIMULATION COMPLETED</div>
+            <div class="info-block" style="font-size: 1.15rem; color: var(--neon-green); margin-bottom: 42px;">
+                API TIZIMI MUVAFFAQIYATLI ISHLAYAPTI
+            </div>
+            <button class="btn" id="restartBtn">RESTART SIMULATION</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== MATRIX RAIN ==========
+        (function initMatrix() {
+            const canvas = document.getElementById('matrixCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, columns, drops;
+            const chars = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEF<>{}[]/*-+$#@%&';
+            const fontSize = 15;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                columns = Math.floor(width / fontSize);
+                drops = new Array(columns).fill(1);
+            }
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = '#00FF41';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    const x = i * fontSize;
+                    const y = drops[i] * fontSize;
+                    ctx.globalAlpha = 0.35 + Math.random() * 0.4;
+                    ctx.fillText(text, x, y);
+
+                    if (y > height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+
+        // ========== STATE ==========
+        let targetDomain = 'example.com';
+        let sessionId = '';
+        let timers = [];
+        let intervals = [];
+        let isRunning = false;
+        let codeInterval = null;
+        let progressInterval = null;
+        let statsInterval = null;
+
+        // ========== UTILITIES ==========
+        function clearAllTimers() {
+            timers.forEach(t => clearTimeout(t));
+            intervals.forEach(i => clearInterval(i));
+            timers = [];
+            intervals = [];
+            if (codeInterval) { clearInterval(codeInterval); codeInterval = null; }
+            if (progressInterval) { clearInterval(progressInterval); progressInterval = null; }
+            if (statsInterval) { clearInterval(statsInterval); statsInterval = null; }
+            isRunning = false;
+        }
+
+        function addTimer(fn, delay) {
+            const id = setTimeout(fn, delay);
+            timers.push(id);
+            return id;
+        }
+
+        function addInterval(fn, delay) {
+            const id = setInterval(fn, delay);
+            intervals.push(id);
+            return id;
+        }
+
+        function switchScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => {
+                s.classList.remove('active');
+            });
+            const el = document.getElementById(id);
+            if (el) {
+                void el.offsetWidth;
+                el.classList.add('active');
+            }
+        }
+
+        function typeText(element, text, speed = 28, callback) {
+            element.innerHTML = '';
+            let i = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            element.appendChild(cursor);
+
+            function type() {
+                if (i < text.length) {
+                    if (text[i] === '\n') {
+                        element.insertBefore(document.createElement('br'), cursor);
+                    } else {
+                        const span = document.createElement('span');
+                        span.textContent = text[i];
+                        element.insertBefore(span, cursor);
+                    }
+                    i++;
+                    addTimer(type, speed);
+                } else {
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        function appendLog(container, text, cls = 'ok') {
+            const line = document.createElement('div');
+            line.className = `log-line ${cls}`;
+            line.textContent = text;
+            container.appendChild(line);
+            container.scrollTop = container.scrollHeight;
+            return line;
+        }
+
+        function randomHex(len = 8) {
+            let s = '';
+            const chars = '0123456789ABCDEF';
+            for (let i = 0; i < len; i++) s += chars[Math.floor(Math.random() * 16)];
+            return s;
+        }
+
+        function randomSession() {
+            return 'SID-' + randomHex(4) + '-' + randomHex(4) + '-' + randomHex(4);
+        }
+
+        function flashValue(el) {
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 280);
+        }
+
+        // ========== CODE GENERATOR ==========
+        const codeSnippets = [
+            '0x' + randomHex(8) + '  MOV  RAX, [RBP-0x20]',
+            'CALL 0x' + randomHex(6) + '  ; resolve_symbol',
+            'PUSH  qword 0x' + randomHex(16),
+            'XOR   EAX, EAX  ; clear status',
+            'LEA   RDI, [RIP+0x' + randomHex(4) + ']',
+            'SYSCALL  // sys_openat',
+            'cmp    byte ptr [rax], 0x2f',
+            'jne    0x' + randomHex(6),
+            'mov    rsi, 0x' + randomHex(8),
+            'and    rdi, 0xFFFFFFFFFFFFF000',
+            'or     rax, 0x8000000000000000',
+            'test   rdx, rdx',
+            'jz     .L' + randomHex(3),
+            'call   __stack_chk_fail@PLT',
+            'nop    dword ptr [rax+rax*1+0x0]',
+            'ret    0x' + randomHex(2),
+            'db  0x' + randomHex(2) + ', 0x' + randomHex(2) + ', 0x' + randomHex(2) + ', 0x' + randomHex(2),
+            'encrypt_block(key, iv, data, 0x' + randomHex(3) + ')',
+            'hash = sha256_update(ctx, buf, len)',
+            'if (verify_signature(pk, sig) == 0) continue;',
+            'socket(AF_INET, SOCK_STREAM, 0) → fd=' + Math.floor(Math.random()*20+3),
+            'bind() → 0x00 | listen(backlog=128)',
+            'accept() → new_fd=' + Math.floor(Math.random()*30+10),
+            'setsockopt(SO_REUSEADDR, 1)',
+            'fcntl(fd, F_SETFL, O_NONBLOCK)',
+            'epoll_ctl(EPOLL_CTL_ADD, fd, EPOLLIN)',
+            'recv(fd, buf, 4096, 0) → ' + Math.floor(Math.random()*3000+100) + ' bytes',
+            'send(fd, payload, len, MSG_NOSIGNAL)',
+            'close(fd) // connection terminated',
+            'mmap(NULL, 0x' + randomHex(5) + ', PROT_READ|PROT_WRITE, MAP_PRIVATE)',
+            'mprotect(addr, size, PROT_EXEC)',
+            'dlopen("libcrypto.so.3", RTLD_NOW)',
+            'dlsym(handle, "AES_encrypt") → 0x' + randomHex(8),
+            'pthread_create(&tid, NULL, worker, arg)',
+            'atomic_fetch_add(&counter, 1)',
+            'spin_lock(&mutex) // acquired',
+            'rcu_read_lock() / rcu_read_unlock()',
+            'kfree_rcu(obj, rcu) // deferred free',
+            'NETLINK: nlmsg_type=0x' + randomHex(2) + ' flags=0x' + randomHex(2),
+            'iptables -t nat -A PREROUTING -p tcp --dport 443',
+            'nft add rule inet filter input ct state established accept',
+            'tc qdisc add dev eth0 root handle 1: htb',
+            'bpf_prog_load(type=BPF_PROG_TYPE_XDP)',
+            'perf_event_open(config=0x' + randomHex(4) + ')',
+            'ptrace(PTRACE_ATTACH, pid=' + Math.floor(Math.random()*4000+1000) + ')',
+            'process_vm_readv(pid, local_iov, remote_iov)',
+            'seccomp(SECCOMP_SET_MODE_FILTER, 0, &prog)',
+            'capset(hdr, data) // CAP_NET_ADMIN',
+            'unshare(CLONE_NEWNET | CLONE_NEWNS)',
+            'mount("none", "/proc", "proc", 0, NULL)',
+            'chroot("/var/empty") // sandbox',
+            'setns(fd, CLONE_NEWPID)',
+            'clone(CLONE_VM | CLONE_FS | SIGCHLD)',
+            'execve("/bin/sh", argv, envp)',
+            'wait4(pid, &status, 0, NULL)',
+            'kill(pid, SIGTERM) → 0',
+            'sigaction(SIGSEGV, &sa, NULL)',
+            'backtrace(buffer, 64) → ' + Math.floor(Math.random()*12+4) + ' frames',
+            'getauxval(AT_RANDOM) → 0x' + randomHex(16),
+            'arch_prctl(ARCH_SET_FS, tls)',
+            'vdso: __vdso_clock_gettime',
+            'CR3 = 0x' + randomHex(8) + '000 // page table base',
+            'INVLPG 0x' + randomHex(8),
+            'WRMSR 0xC0000080, 0x' + randomHex(8),
+            'RDMSR 0x1B → APIC_BASE',
+            'LGDT [gdt_ptr] / LIDT [idt_ptr]',
+            'STI ; enable interrupts',
+            'CLI ; disable interrupts',
+            'SWAPGS ; kernel/user GS swap',
+            'SYSRETQ ; return to user mode',
+            'IRETQ ; interrupt return',
+            'CPUID leaf=0x' + randomHex(1) + ' → EAX=0x' + randomHex(8),
+            'RDTSC → 0x' + randomHex(12),
+            'AESENC xmm0, xmm1',
+            'AESKEYGENASSIST xmm0, imm8',
+            'PCLMULQDQ xmm0, xmm1, 0x00',
+            'SHA256RNDS2 xmm0, xmm1',
+            'CRC32  eax, edx',
+            'POPCNT eax, edx',
+            'LOCK   prefix applied',
+            'REP    MOVSB / STOSB / LODSB'
+        ];
+
+        function generateCodeLine() {
+            if (Math.random() < 0.38) {
+                const templates = [
+                    () => `0x${randomHex(8)}  ${['MOV','LEA','XOR','AND','OR','ADD','SUB','CMP','TEST','JMP','CALL','RET','PUSH','POP'][Math.floor(Math.random()*14)]}  ${['RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','R8','R9'][Math.floor(Math.random()*10)]}, 0x${randomHex(Math.floor(Math.random()*8)+2)}`,
+                    () => `CALL  0x${randomHex(6)}  ; ${['resolve','load','init','check','verify','parse','hash','encrypt','decrypt','auth'][Math.floor(Math.random()*10)]}_${randomHex(3)}`,
+                    () => `[${randomHex(4)}]  ${['OK','PASS','VALID','MATCH','SYNC','READY','DONE'][Math.floor(Math.random()*7)]}  offset=0x${randomHex(5)}  size=${Math.floor(Math.random()*4096)+64}`,
+                    () => `>> stream_${randomHex(2)}  packets=${Math.floor(Math.random()*900)+100}  bytes=${Math.floor(Math.random()*50000)+1000}`,
+                    () => `MEM  0x${randomHex(8)}-${randomHex(4)}  ${['R','W','X','RW','RX','RWX'][Math.floor(Math.random()*6)]}  ${['anon','file','stack','heap','vdso'][Math.floor(Math.random()*5)]}`,
+                    () => `KEY  ${randomHex(32)}  IV=${randomHex(16)}  TAG=${randomHex(16)}`,
+                    () => `SIG  ${randomHex(64).slice(0,40)}...  valid=${Math.random()>0.3?'true':'false'}`,
+                    () => `NET  ${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}:${Math.floor(Math.random()*60000)+1024}  →  ESTABLISHED`,
+                    () => `PID  ${Math.floor(Math.random()*9000)+100}  CPU=${(Math.random()*30+5).toFixed(1)}%  MEM=${(Math.random()*200+20).toFixed(0)}MB`,
+                    () => `HASH ${randomHex(64)}`
+                ];
+                return templates[Math.floor(Math.random() * templates.length)]();
+            }
+            return codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        }
+
+        // ========== LANDING ==========
+        function initLanding() {
+            const prompt = document.getElementById('landingPrompt');
+            typeText(prompt, 'Enter target domain to initialize simulation', 30);
+            document.getElementById('domainInput').value = '';
+            document.getElementById('domainInput').focus();
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            if (isRunning) return;
+            let val = document.getElementById('domainInput').value.trim();
+            if (!val) val = 'example.com';
+            val = val.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+            if (!val) val = 'example.com';
+            targetDomain = val;
+            sessionId = randomSession();
+            isRunning = true;
+            startInitSequence();
+        });
+
+        document.getElementById('domainInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('startBtn').click();
+        });
+
+        // ========== INIT SEQUENCE ==========
+        function startInitSequence() {
+            switchScreen('initScreen');
+            const log = document.getElementById('initLog');
+            log.innerHTML = '';
+
+            const steps = [
+                { text: '[+] INITIALIZING DARK ACCESS SYSTEM...', cls: 'ok', delay: 580 },
+                { text: '[+] LOADING CYBER MODULES...', cls: 'ok', delay: 680 },
+                { text: '[+] ESTABLISHING VIRTUAL SESSION...', cls: 'ok', delay: 620 },
+                { text: `[+] TARGET DOMAIN: ${targetDomain}`, cls: 'info', delay: 480 },
+                { text: '[+] ANALYZING DOMAIN STRUCTURE...', cls: 'running', delay: 760 },
+                { text: '[+] MAPPING DIGITAL ENVIRONMENT...', cls: 'ok', delay: 720 },
+                { text: '[+] CHECKING SECURITY PROTOCOLS...', cls: 'ok', delay: 680 },
+                { text: '[+] SIMULATION ENVIRONMENT READY...', cls: 'ok', delay: 560 }
+            ];
+
+            let cumulative = 380;
+            steps.forEach((step, idx) => {
+                addTimer(() => {
+                    appendLog(log, step.text, step.cls);
+                    if (idx === steps.length - 1) {
+                        addTimer(() => startAnalysisSequence(), 850);
+                    }
+                }, cumulative);
+                cumulative += step.delay;
+            });
+        }
+
+        // ========== ANALYSIS SEQUENCE ==========
+        function startAnalysisSequence() {
+            switchScreen('analysisScreen');
+            document.getElementById('targetDisplay').textContent = targetDomain;
+            document.getElementById('sessionDisplay').textContent = sessionId;
+            document.getElementById('statusDisplay').textContent = 'ANALYZING';
+
+            const log = document.getElementById('analysisLog');
+            log.innerHTML = '';
+
+            let cpu = 12, mem = 34, dataIn = 0, dataOut = 0;
+            statsInterval = addInterval(() => {
+                cpu = Math.min(92, cpu + (Math.random() * 8 - 2));
+                mem = Math.min(88, mem + (Math.random() * 6 - 1.5));
+                dataIn += Math.random() * 1.8;
+                dataOut += Math.random() * 0.6;
+                const cpuEl = document.getElementById('cpuVal');
+                const memEl = document.getElementById('memVal');
+                cpuEl.textContent = cpu.toFixed(0) + '%';
+                memEl.textContent = mem.toFixed(0) + '%';
+                document.getElementById('dataIn').textContent = dataIn.toFixed(1) + ' MB';
+                document.getElementById('dataOut').textContent = dataOut.toFixed(1) + ' MB';
+                flashValue(cpuEl);
+                flashValue(memEl);
+            }, 420);
+
+            const msgs = [
+                { text: '[SCANNING DIGITAL STRUCTURE...]', cls: 'running', delay: 680 },
+                { text: '[ANALYZING RESPONSE PATTERNS...]', cls: 'ok', delay: 720 },
+                { text: '[CHECKING ACCESS LAYERS...]', cls: 'ok', delay: 650 },
+                { text: '[GENERATING SECURITY MAP...]', cls: 'running', delay: 700 },
+                { text: '[PROCESSING DATA STREAMS...]', cls: 'ok', delay: 620 },
+                { text: '[+] Virtual fingerprint generated', cls: 'dim', delay: 480 },
+                { text: '[+] Protocol handshake simulated', cls: 'dim', delay: 430 },
+                { text: '[!] Passive reconnaissance complete', cls: 'warn', delay: 580 }
+            ];
+
+            let t = 280;
+            msgs.forEach((m, idx) => {
+                addTimer(() => {
+                    appendLog(log, m.text, m.cls);
+                    if (idx === msgs.length - 1) {
+                        addTimer(() => {
+                            if (statsInterval) { clearInterval(statsInterval); statsInterval = null; }
+                            startCodeStream();
+                        }, 1050);
+                    }
+                }, t);
+                t += m.delay;
+            });
+        }
+
+        // ========== CODE STREAM ==========
+        function startCodeStream() {
+            switchScreen('streamScreen');
+            document.getElementById('streamTarget').textContent = targetDomain;
+            document.getElementById('streamSession').textContent = sessionId;
+            document.getElementById('streamStatus').textContent = 'DEEP SCAN';
+
+            const stream = document.getElementById('codeStream');
+            stream.innerHTML = '';
+
+            const statusMsgs = [
+                '[+] GENERATING VIRTUAL ACCESS KEYS...',
+                '[+] SIMULATING ENCRYPTION LAYERS...',
+                '[+] PROCESSING DIGITAL SIGNATURES...',
+                '[!] SECURITY LAYER DETECTED...',
+                '[+] BYPASS SIMULATION IN PROGRESS...',
+                '[+] FINALIZING VIRTUAL SESSION...'
+            ];
+
+            let msgIdx = 0;
+            const showStatusMsg = () => {
+                if (msgIdx < statusMsgs.length) {
+                    const line = document.createElement('div');
+                    line.className = 'log-line ' + (statusMsgs[msgIdx].startsWith('[!]') ? 'warn' : 'ok');
+                    line.textContent = statusMsgs[msgIdx];
+                    stream.appendChild(line);
+                    stream.scrollTop = stream.scrollHeight;
+                    msgIdx++;
+                }
+            };
+
+            showStatusMsg();
+            addTimer(showStatusMsg, 1700);
+            addTimer(showStatusMsg, 4000);
+            addTimer(showStatusMsg, 7500);
+            addTimer(showStatusMsg, 12000);
+            addTimer(showStatusMsg, 17800);
+
+            codeInterval = addInterval(() => {
+                const line = document.createElement('div');
+                const isWarn = Math.random() < 0.07;
+                line.className = isWarn ? 'warn-line' : '';
+                line.textContent = (isWarn ? '[!] ' : '    ') + generateCodeLine();
+                stream.appendChild(line);
+
+                while (stream.children.length > 115) {
+                    stream.removeChild(stream.firstChild);
+                }
+                stream.scrollTop = stream.scrollHeight;
+            }, 52);
+
+            let sCpu = 47, sMem = 68, sIn = 12.4, sOut = 3.1;
+            statsInterval = addInterval(() => {
+                sCpu = Math.min(98, Math.max(35, sCpu + (Math.random() * 10 - 4)));
+                sMem = Math.min(95, Math.max(50, sMem + (Math.random() * 7 - 3)));
+                sIn += Math.random() * 2.5;
+                sOut += Math.random() * 0.9;
+                const cpuEl = document.getElementById('sCpu');
+                const memEl = document.getElementById('sMem');
+                cpuEl.textContent = sCpu.toFixed(0) + '%';
+                memEl.textContent = sMem.toFixed(0) + '%';
+                document.getElementById('sDataIn').textContent = sIn.toFixed(1) + ' MB';
+                document.getElementById('sDataOut').textContent = sOut.toFixed(1) + ' MB';
+                flashValue(cpuEl);
+                flashValue(memEl);
+            }, 340);
+
+            let progress = 0;
+            const progressFill = document.getElementById('progressFill');
+            const progressPct = document.getElementById('progressPct');
+            const totalDuration = 24000;
+            const step = 100 / (totalDuration / 75);
+
+            progressInterval = addInterval(() => {
+                progress += step + (Math.random() * 0.35 - 0.12);
+                if (progress >= 100) {
+                    progress = 100;
+                    progressFill.style.width = '100%';
+                    progressPct.textContent = '100%';
+                    progressFill.classList.add('complete');
+                    clearInterval(progressInterval);
+                    progressInterval = null;
+                    if (codeInterval) { clearInterval(codeInterval); codeInterval = null; }
+                    if (statsInterval) { clearInterval(statsInterval); statsInterval = null; }
+                    addTimer(() => finishToAccess(), 700);
+                } else {
+                    progressFill.style.width = progress.toFixed(1) + '%';
+                    progressPct.textContent = Math.floor(progress) + '%';
+                }
+            }, 75);
+        }
+
+        // ========== ACCESS GRANTED ==========
+        function finishToAccess() {
+            document.body.style.transition = 'opacity 0.55s';
+            document.body.style.opacity = '0';
+            addTimer(() => {
+                switchScreen('accessScreen');
+                document.getElementById('accessTarget').textContent = targetDomain;
+                document.body.style.opacity = '1';
+
+                const typeEl = document.getElementById('accessType');
+                typeText(typeEl, 'Saytga muvaffaqiyatli kirildi!\nJarayonni yakunlash uchun tasdiqlashingiz shart.', 34);
+            }, 600);
+        }
+
+        document.getElementById('confirmBtn').addEventListener('click', () => {
+            clearAllTimers();
+            document.body.style.transition = 'opacity 0.85s';
+            document.body.style.opacity = '0';
+            addTimer(() => {
+                switchScreen('completeScreen');
+                document.body.style.opacity = '1';
+            }, 900);
+        });
+
+        // ========== RESTART ==========
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            clearAllTimers();
+            document.body.style.opacity = '1';
+            document.body.style.transition = '';
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressFill').classList.remove('complete');
+            document.getElementById('progressPct').textContent = '0%';
+            switchScreen('landing');
+            initLanding();
+        });
+
+        // ========== BOOT ==========
+        window.addEventListener('load', () => {
+            initLanding();
+        });
+    </script>
+</body>
+</html>
